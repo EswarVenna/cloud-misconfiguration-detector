@@ -1,0 +1,106 @@
+{
+    "_comment": "Mostly-clean Azure configuration for contrast: every check passes, posture score 100. Use it to show the before/after story in a demo.",
+    "key_vaults": [
+        {
+            "name": "kv-prod-secrets",
+            "purge_protection_enabled": true,
+            "resource_group": "rg-prod",
+            "soft_delete_enabled": true
+        }
+    ],
+    "network_security_groups": [
+        {
+            "name": "nsg-web",
+            "resource_group": "rg-prod",
+            "rules": [
+                {
+                    "access": "Allow",
+                    "destination_port": "443",
+                    "direction": "Inbound",
+                    "name": "allow-https",
+                    "source": "*"
+                },
+                {
+                    "access": "Allow",
+                    "destination_port": "22",
+                    "direction": "Inbound",
+                    "name": "allow-ssh-from-office",
+                    "source": "203.0.113.10/32"
+                },
+                {
+                    "access": "Deny",
+                    "destination_port": "*",
+                    "direction": "Inbound",
+                    "name": "deny-all-inbound",
+                    "source": "*"
+                }
+            ]
+        }
+    ],
+    "role_assignments": [
+        {
+            "principal": "secops-admins",
+            "principal_type": "Group",
+            "role": "Owner",
+            "scope": "/subscriptions/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+        },
+        {
+            "principal": "jdoe@contoso.com",
+            "principal_type": "User",
+            "role": "Contributor",
+            "scope": "/subscriptions/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee/resourceGroups/rg-prod"
+        },
+        {
+            "principal": "auditor@contoso.com",
+            "principal_type": "User",
+            "role": "Reader",
+            "scope": "/subscriptions/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+        }
+    ],
+    "storage_accounts": [
+        {
+            "encryption_enabled": true,
+            "name": "prodbackups01",
+            "public_access_enabled": false,
+            "resource_group": "rg-prod"
+        },
+        {
+            "encryption_enabled": true,
+            "name": "securestore02",
+            "public_access_enabled": false,
+            "resource_group": "rg-prod"
+        }
+    ],
+    "subscription": {
+        "defender_enabled": true,
+        "diagnostic_logging_enabled": true,
+        "id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+        "name": "prod-subscription-hardened"
+    },
+    "users": [
+        {
+            "conditional_access_covered": true,
+            "mfa_enforced": true,
+            "user_principal_name": "admin@contoso.com"
+        },
+        {
+            "conditional_access_covered": true,
+            "mfa_enforced": true,
+            "user_principal_name": "jdoe@contoso.com"
+        }
+    ],
+    "virtual_machines": [
+        {
+            "disk_encryption_enabled": true,
+            "name": "vm-web-01",
+            "public_ip": null,
+            "resource_group": "rg-prod"
+        },
+        {
+            "disk_encryption_enabled": true,
+            "name": "vm-app-01",
+            "public_ip": null,
+            "resource_group": "rg-prod"
+        }
+    ]
+}

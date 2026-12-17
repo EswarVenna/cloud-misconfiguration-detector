@@ -1,0 +1,162 @@
+{
+    "_comment": "Sample Azure configuration export with several intentionally misconfigured resources (and some correctly configured ones) for demo purposes. Field names mirror the normalized schema in src/collector.py.",
+    "key_vaults": [
+        {
+            "name": "kv-prod-secrets",
+            "purge_protection_enabled": false,
+            "resource_group": "rg-prod",
+            "soft_delete_enabled": false
+        },
+        {
+            "name": "kv-app-secrets",
+            "purge_protection_enabled": false,
+            "resource_group": "rg-prod",
+            "soft_delete_enabled": true
+        },
+        {
+            "name": "kv-good",
+            "purge_protection_enabled": true,
+            "resource_group": "rg-prod",
+            "soft_delete_enabled": true
+        }
+    ],
+    "network_security_groups": [
+        {
+            "name": "nsg-web",
+            "resource_group": "rg-prod",
+            "rules": [
+                {
+                    "access": "Allow",
+                    "destination_port": "22",
+                    "direction": "Inbound",
+                    "name": "allow-ssh-from-anywhere",
+                    "source": "0.0.0.0/0"
+                },
+                {
+                    "access": "Allow",
+                    "destination_port": "3389",
+                    "direction": "Inbound",
+                    "name": "allow-rdp-from-anywhere",
+                    "source": "*"
+                },
+                {
+                    "access": "Allow",
+                    "destination_port": "443",
+                    "direction": "Inbound",
+                    "name": "allow-https",
+                    "source": "*"
+                },
+                {
+                    "access": "Allow",
+                    "destination_port": "22",
+                    "direction": "Inbound",
+                    "name": "allow-ssh-from-office",
+                    "source": "203.0.113.10/32"
+                }
+            ]
+        },
+        {
+            "name": "nsg-app",
+            "resource_group": "rg-prod",
+            "rules": [
+                {
+                    "access": "Deny",
+                    "destination_port": "*",
+                    "direction": "Inbound",
+                    "name": "deny-all-inbound",
+                    "source": "*"
+                },
+                {
+                    "access": "Allow",
+                    "destination_port": "443",
+                    "direction": "Outbound",
+                    "name": "allow-outbound-updates",
+                    "source": "*"
+                }
+            ]
+        }
+    ],
+    "role_assignments": [
+        {
+            "principal": "admin@contoso.com",
+            "principal_type": "User",
+            "role": "Owner",
+            "scope": "/subscriptions/11111111-2222-3333-4444-555555555555"
+        },
+        {
+            "principal": "secops-admins",
+            "principal_type": "Group",
+            "role": "Owner",
+            "scope": "/subscriptions/11111111-2222-3333-4444-555555555555"
+        },
+        {
+            "principal": "jdoe@contoso.com",
+            "principal_type": "User",
+            "role": "Contributor",
+            "scope": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-prod"
+        },
+        {
+            "principal": "auditor@contoso.com",
+            "principal_type": "User",
+            "role": "Reader",
+            "scope": "/subscriptions/11111111-2222-3333-4444-555555555555"
+        }
+    ],
+    "storage_accounts": [
+        {
+            "encryption_enabled": true,
+            "name": "prodbackups01",
+            "public_access_enabled": true,
+            "resource_group": "rg-prod"
+        },
+        {
+            "encryption_enabled": false,
+            "name": "securestore02",
+            "public_access_enabled": false,
+            "resource_group": "rg-prod"
+        },
+        {
+            "encryption_enabled": true,
+            "name": "goodstore03",
+            "public_access_enabled": false,
+            "resource_group": "rg-prod"
+        }
+    ],
+    "subscription": {
+        "defender_enabled": false,
+        "diagnostic_logging_enabled": false,
+        "id": "11111111-2222-3333-4444-555555555555",
+        "name": "prod-subscription"
+    },
+    "users": [
+        {
+            "conditional_access_covered": false,
+            "mfa_enforced": false,
+            "user_principal_name": "admin@contoso.com"
+        },
+        {
+            "conditional_access_covered": true,
+            "mfa_enforced": false,
+            "user_principal_name": "svc-backup@contoso.com"
+        },
+        {
+            "conditional_access_covered": true,
+            "mfa_enforced": true,
+            "user_principal_name": "jdoe@contoso.com"
+        }
+    ],
+    "virtual_machines": [
+        {
+            "disk_encryption_enabled": false,
+            "name": "vm-web-01",
+            "public_ip": "52.168.10.25",
+            "resource_group": "rg-prod"
+        },
+        {
+            "disk_encryption_enabled": true,
+            "name": "vm-app-01",
+            "public_ip": null,
+            "resource_group": "rg-prod"
+        }
+    ]
+}
